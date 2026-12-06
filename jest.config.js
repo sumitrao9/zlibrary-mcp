@@ -2,6 +2,16 @@ export default {
   // Basic Node environment
   testEnvironment: 'node',
 
+  // Many suites spawn a Python bridge per case. Jest's 5s default is shorter
+  // than a cold interpreter start plus a search on a loaded machine, which
+  // produced timeouts that vanished when the suite ran alone.
+  testTimeout: 20000,
+
+  // Worker processes were being SIGTERM'd by the OS when every core ran a
+  // Python-spawning suite at once. Half the cores keeps memory bounded without
+  // making the run meaningfully slower.
+  maxWorkers: '50%',
+
   // Match test files in __tests__
   testMatch: [
     '**/__tests__/**/*.test.js', // Assuming tests remain JS files

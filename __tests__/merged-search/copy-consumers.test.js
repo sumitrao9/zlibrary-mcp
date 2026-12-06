@@ -8,6 +8,16 @@ import { createHash } from 'node:crypto';
 import { AcquisitionTools } from '../../dist/lib/acquisition-tools.js';
 const runFile = promisify(execFile),
   created = [];
+// `call()` first shells out for login metadata, so a fixed microtask count makes
+// these tests order-dependent. Wait on wall-clock for the mocked op to be entered.
+async function waitFor(predicate, label, budgetMs = 5000) {
+  const deadline = Date.now() + budgetMs;
+  while (Date.now() < deadline) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error(`condition never established: ${label}`);
+}
 afterEach(() => {
   for (const dir of created.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
@@ -359,7 +369,7 @@ test('in-flight selected detail survives parent eviction and omits expired sibli
   const first = await tools.call('search', { query: 'Solaris', sources: ['libgen', 'zlibrary'] });
   const selected = refs(first).find((c) => c.source === 'zlibrary');
   const pending = tools.call('get_book', { ref: selected.ref });
-  await Promise.resolve();
+  await waitFor(() => typeof release === 'function', 'metadata request entered');
   await tools.call('search', { query: 'Other', sources: ['libgen'] });
   release({ title: 'Fresh detail' });
   const reply = await pending;
@@ -381,7 +391,7 @@ test('eviction during a failed transfer cannot replace its source failure with a
   );
   const first = await tools.call('search', { query: 'Solaris', sources: ['libgen', 'zlibrary'] });
   const pending = tools.call('download', { ref: first.rows[0].ref });
-  await Promise.resolve();
+  await waitFor(() => typeof reject === 'function', 'acquisition request entered');
   await tools.call('search', { query: 'Other', sources: ['libgen'] });
   reject({ context: { details: { reason: 'read_timeout', request_issued: true } } });
   const reply = await pending;

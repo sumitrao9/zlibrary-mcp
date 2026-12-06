@@ -1,8 +1,12 @@
-import { test, expect } from '@jest/globals';
+import { jest, test, expect } from '@jest/globals';
 import { spawn } from 'node:child_process';
 import { AnnasMemberWorker } from '../dist/lib/annas-member-worker.js';
 import { AcquisitionTools } from '../dist/lib/acquisition-tools.js';
 import { TOOL_DEFINITIONS } from '../dist/index.js';
+
+// Each test starts a Python worker and issues several searches; a 5s budget is
+// shorter than three cold Python spawns on a loaded machine.
+jest.setTimeout(20000);
 
 const owner = (mode = 'ok') => new AnnasMemberWorker(async () => spawn(
   '.venv/bin/python', ['__tests__/fixtures/annas-member-worker.py', mode],

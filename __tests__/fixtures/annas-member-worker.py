@@ -96,12 +96,19 @@ async def main():
     server = None
     if mode in ("preflight", "preflight-tcp"):
         listener = socket.socket()
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
         if mode == "preflight":
             listener.listen()
             server = await asyncio.start_server(lambda r, w: w.close(), sock=listener)
+        else:
+            # macOS drops SYNs for a bound but non-listening socket (Linux sends
+            # RST), so leaving it unlistened yields connect_timeout there. Close
+            # it so the port is genuinely unused and the connect is refused.
+            listener.close()
         adapter.config.preflight_enabled = True
-        adapter.port = listener.getsockname()[1]
+        adapter.port = port
 
         def resolve(host, port, *args, **kwargs):
             global dns_calls
@@ -120,9 +127,12 @@ async def main():
                     await preflight(*args, **kwargs)
                 except SourceError:
                     if server is None:
-                        listener.listen()
+                        rebound = socket.socket()
+                        rebound.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                        rebound.bind(("127.0.0.1", port))
+                        rebound.listen()
                         server = await asyncio.start_server(
-                            lambda r, w: w.close(), sock=listener
+                            lambda r, w: w.close(), sock=rebound
                         )
                     raise
 

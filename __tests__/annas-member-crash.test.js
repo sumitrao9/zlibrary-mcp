@@ -19,7 +19,10 @@ test.each(['slow-signin', 'reject-slow'])('pending worker failure keeps sign-in 
   let timer;
   try {
     const first = worker.search({ query: 'wait' }, { timeoutMs: 4000 }).catch(error => error);
-    await Promise.race([reached, new Promise((_, reject) => { timer = setTimeout(() => reject(Error('No fixture stage signal')), 3000); })]);
+    // The signal arrives only after Python starts and reaches its stage marker.
+    // 3s is shorter than a cold interpreter start when several suites share the
+    // machine, which showed up as a flake in the full run only.
+    await Promise.race([reached, new Promise((_, reject) => { timer = setTimeout(() => reject(Error('No fixture stage signal')), 15000); })]);
     child.kill('SIGKILL');
     expect((await first).code).toBe('PYTHON_ERROR');
     await closed;
