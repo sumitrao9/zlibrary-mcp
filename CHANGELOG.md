@@ -428,8 +428,8 @@ source is privileged").
 - README Docker instructions now lead with the published GHCR image (verified
   end-to-end: SSE handshake and `initialize` against the released container);
   building from source via compose is the secondary path.
-- Removed GSD-era `.claude/commands/` (referencing the deleted `ROADMAP.md`
-  workflow) and the empty `.claude/settings.json`.
+- Removed the GSD-era agent command files (referencing the deleted `ROADMAP.md`
+  workflow) and an empty settings file.
 
 ### Known limitations
 
