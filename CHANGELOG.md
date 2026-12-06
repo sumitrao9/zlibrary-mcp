@@ -224,7 +224,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Migration:** stay on an isolated 1.4.x installation for text processing until
   a text add-on exists. Existing downloaded/extracted files are not deleted.
   Code and tests are preserved at `parked/text-processing` and immutable tag
-  `parked-text-processing-2026-10` (`25fe05a`); held optical work is preserved
+  `parked-text-processing-2026-10` (`cbc90ba`); held optical work is preserved
   separately at `parked-pr240-optical-2026-10`. See
   [migration details](docs/text-processing-migration.md). This does not fix the
   four parked processing failures in issue #245.

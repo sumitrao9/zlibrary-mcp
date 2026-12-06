@@ -31,7 +31,7 @@ matching, languages, inclusive years, translator separation, cursor/page replay,
 wrong-decision argument mutations, usage parsing and comparison bars. Neither is
 an agent-performance result. T5/T6/T10 are explicitly outside A's comparison bar.
 
-The settled baseline is `e2517b3e347584333f9c127a0217a3c574f6a22e`. By default,
+The settled baseline is `0996e8c9eba33bd2874d542656c9717f1b01562a`. By default,
 the runner derives the selected A checkout's **current exact HEAD** only after
 proving clean production/config inputs and source equality with that settled
 baseline. Evaluator-only descendants therefore work with the default command;

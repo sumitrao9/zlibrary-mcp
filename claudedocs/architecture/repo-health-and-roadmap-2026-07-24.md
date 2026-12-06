@@ -19,7 +19,7 @@
 > contradict it. A document cannot be contradicted by anything.
 
 **Date:** 2026-07-24
-**Baseline commit:** `0289b78` (`release: v1.2.1`, 2026-04-16)
+**Baseline commit:** `c870f99` (`release: v1.2.1`, 2026-04-16)
 **Scope:** open PRs and issues, CI/release infrastructure, test coverage, upstream
 integration viability, public-facing polish, multi-source expansion, feature roadmap
 
@@ -227,7 +227,7 @@ Close #13 as incorporated, thanking the contributor and noting the traversal fin
 
 Not a contribution. A fork pushed **this repository's own `.claude/` directory
 back at it** — 30 files, ~11,000 lines, comprising GSD agent definitions, slash
-commands, and internal workflow docs. Its base is `e405d764`, four months stale.
+commands, and internal workflow docs. Its base is `f07bf934`, four months stale.
 Nothing in it is authored change. Close with a brief, friendly note; if the author
 intended to ask a configuration question, point them at the README and issue
 templates.

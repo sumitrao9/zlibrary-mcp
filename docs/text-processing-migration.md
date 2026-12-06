@@ -54,7 +54,7 @@ old installation, not copying a few modules into the new one.
 Preservation provided by the lead before removal:
 
 - Branch `parked/text-processing` and immutable tag
-  `parked-text-processing-2026-10`, both at `25fe05a`.
+  `parked-text-processing-2026-10`, both at `cbc90ba`.
 - Held optical work: tag `parked-pr240-optical-2026-10` (PR #240), separately
   preserved because it was not part of master.
 
