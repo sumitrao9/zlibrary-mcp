@@ -386,7 +386,3 @@ Closes: (Add relevant issue numbers)
 **Ready for review and merge!** 🚀
 
 ---
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-Authored-By: Claude <noreply@anthropic.com>

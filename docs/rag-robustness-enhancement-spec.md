@@ -7,7 +7,7 @@
 
 **Version:** 1.0
 **Date:** 2025-04-29
-**Author:** Specification Writer (AI Mode)
+**Author:** Sumit Yadav
 
 ## 1. Introduction
 
