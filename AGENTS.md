@@ -1,8 +1,7 @@
 # AGENTS.md
 
-The working contract for any coding agent in this repo — Codex, Claude Code, or
-otherwise. It is the single canonical copy; `CLAUDE.md` imports this file rather than
-restating it, so there is nothing here to drift out of sync with a second version.
+The working contract for any coding agent in this repo. It is the single canonical
+copy; there is deliberately no second version of it to drift out of sync.
 
 ## What this is
 
@@ -191,26 +190,16 @@ Saved processing download requests must be refused before provider contact.
 | What the project refuses to become | `VISION.md` |
 | Current state of sources and routes | `CONTEXT.md` |
 | Known problems | `ISSUES.md` |
-| System structure | `.claude/ARCHITECTURE.md` |
-| Code patterns | `.claude/PATTERNS.md` |
-| Troubleshooting | `.claude/DEBUGGING.md` |
-| Git and PR workflow | `.claude/VERSION_CONTROL.md` |
-| CI/CD | `.claude/CI_CD.md` |
 | Decisions | `docs/adr/` |
 
 New documentation goes in kebab-case, in the directory that matches its kind: session
-notes in `claudedocs/session-notes/YYYY-MM-DD-topic.md`, research in
-`claudedocs/research/{topic}/`, architecture analysis in `claudedocs/architecture/`,
+notes in `docs/sessions/YYYY-MM-DD-topic.md`, research in `docs/research/{topic}/`,
 specs in `docs/specifications/` (SCREAMING_SNAKE), decisions in `docs/adr/ADR-NNN-Title.md`.
 Date the artifacts; never date the living documents — git tracks those.
-`claudedocs/README.md` is the directory index.
 
-There are ~890 markdown files in this repo and a good number of them describe a state
-that no longer holds. Two known traps:
-
-- `claudedocs/architecture/repo-health-and-roadmap-2026-07-24.md` is **historical**. It
-  carries a banner saying so. Its reasoning is worth reading; its plan is not current.
-- Anything under `claudedocs/` is a dated session artifact, not a live specification.
+There are hundreds of markdown files in this repo and a good number of them describe a
+state that no longer holds. Treat any dated session artifact as history, not as a live
+specification.
 
 When a document and the code disagree, the code is right and the document is a bug.
 

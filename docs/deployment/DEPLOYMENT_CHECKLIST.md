@@ -52,7 +52,7 @@
 
 ### ✅ Documentation
 
-- [x] 16 comprehensive guides in claudedocs/
+- [x] 16 comprehensive guides
 - [x] README updated with all 11 tools
 - [x] API documentation complete
 - [x] Workflow guides created
@@ -384,17 +384,15 @@ npm test  # Verify tests pass
 
 ### Documentation
 
-- `claudedocs/` - 16 comprehensive guides
+- Internal guides - 16 comprehensive documents
 - `docs/` - Technical specifications
 - `README.md` - Complete tool documentation
-- `CLAUDE.md` - Development guide
 
 ### Key Documents
 
 - `ALL_TOOLS_VALIDATION_MATRIX.md` - Tool data completeness
 - `DEPLOYMENT_READINESS_AND_IMPROVEMENTS.md` - This analysis
 - `COMPLETE_MCP_VALIDATION.md` - Full validation results
-- `claudedocs/WORKFLOW_VISUAL_GUIDE.md` - Research workflows (archived — in git history)
 
 ---
 

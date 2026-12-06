@@ -71,4 +71,4 @@ These are historical session assertions. They do not qualify the current five-to
 
 For current deployment information, see `docs/deployment/` directory.
 
-For detailed technical documentation, see `claudedocs/` directory.
+For detailed technical documentation, see the `docs/` tree.

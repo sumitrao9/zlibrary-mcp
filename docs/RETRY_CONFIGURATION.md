@@ -568,7 +568,6 @@ If responses are too slow:
 
 ## Related Documentation
 
-- [PATTERNS.md](https://github.com/rookslog/zlibrary-mcp/blob/master/.claude/PATTERNS.md) - Code patterns and best practices
 - [ISSUES.md](https://github.com/rookslog/zlibrary-mcp/blob/master/ISSUES.md) - Known issues including ISSUE-005 (resolved)
 - [ADR-002](https://github.com/rookslog/zlibrary-mcp/blob/master/docs/adr/ADR-002-Download-Workflow-Redesign.md) - Download workflow architecture
 

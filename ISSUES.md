@@ -19,7 +19,6 @@ for the 2026-08-11 tracker audit that motivated it. This ledger records _resolve
 issues and their evidence; it is history, not a plan.
 
 Evidence for the 2026-07-24 findings below:
-[claudedocs/architecture/repo-health-and-roadmap-2026-07-24.md](claudedocs/architecture/repo-health-and-roadmap-2026-07-24.md)
 — historical, and superseded for anything forward-looking.
 
 ---
@@ -247,7 +246,7 @@ or password"}` even for valid credentials, recovering after a cooldown. The
 
 ### ISSUE-007: Documentation Gaps [RESOLVED]
 
-**Resolution**: 10 ADRs documented (ADR-001 through ADR-010). Comprehensive `.claude/` docs. Phase 6 documentation cleanup complete.
+**Resolution**: 10 ADRs documented (ADR-001 through ADR-010). Comprehensive internal docs. Phase 6 documentation cleanup complete.
 
 ### ISSUE-FN-001 through ISSUE-FN-004: Footnote Detection Bugs [RESOLVED]
 
@@ -326,11 +325,11 @@ route all tools through it. See section 6 of the health assessment.
 ### ISSUE-DOCS-001: Overlapping Documentation Trees
 
 **Severity**: Low (public-facing polish)
-**Impact**: `docs/` (40+ files) and `claudedocs/` overlap, with stale one-off
+**Impact**: `docs/` (40+ files) had overlapping historical material, with stale one-off
 analyses. Reads as sprawl on a public repo and buries the ~6 documents a user
 needs. (Previously four trees with three separate roadmaps — the GSD `.planning/`
-tree was removed 2026-07-24 with its durable content preserved in `claudedocs/`,
-and `.claude/` was pruned to living guides only, so the overlap has shrunk to the
+tree was removed 2026-07-24, and its durable content was later retired,
+so the overlap has shrunk to the
 two doc trees with a single live roadmap.)
 **Direction**: Consolidate `docs/` into `{guides,reference,adr,archive}`; move
 superseded analyses to `archive/`.

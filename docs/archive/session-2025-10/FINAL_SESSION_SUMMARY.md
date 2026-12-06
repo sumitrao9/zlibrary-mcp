@@ -171,7 +171,7 @@
 - lib/rag_processing.py (+18 lines)
 - zlibrary/src/zlibrary/libasync.py (bug fix)
 
-### Documentation (claudedocs/)
+### Documentation (archived notes)
 16 comprehensive guides covering:
 - Implementation summaries
 - Testing strategies

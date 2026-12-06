@@ -67,7 +67,7 @@ test('published Markdown links resolve within the shipped package, including the
   }
   expect(
     [...shipped].filter(
-      (file) => file.startsWith('.claude/') || file === 'ISSUES.md' || file.startsWith('docs/adr/'),
+      (file) => file === 'ISSUES.md' || file.startsWith('docs/adr/'),
     ),
   ).toEqual([]);
   const missing = [];

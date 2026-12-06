@@ -267,7 +267,7 @@ result = await search("query")
 - `src/lib/zlibrary-api.ts` (+263 lines) - Phase 3 wrappers
 - `lib/rag_processing.py` (+18 lines) - Bug fixes
 - `zlibrary/src/zlibrary/libasync.py` - aiofiles fix
-- Configuration files (pytest.ini, CLAUDE.md, etc.)
+- Configuration files (pytest.ini, tsconfig.json, etc.)
 
 **Added** (62 files):
 - 6 new Python modules (tools + client manager)

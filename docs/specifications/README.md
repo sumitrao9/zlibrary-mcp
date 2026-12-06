@@ -154,7 +154,7 @@
 - [ADR-007](../adr/ADR-007-Phase-2-Integration-Complete.md) - Integration completion record
 - [ADR-008](../adr/ADR-008-Stage-2-Independence-Correction.md) - Stage 2 correction
 - Implementation: `lib/rag_processing.py`, `lib/garbled_text_detection.py`, `lib/strikethrough_detection.py`
-- Status Report: `claudedocs/PHASE_2_INTEGRATION_COMPLETE_2025_10_18.md` (archived — in git history)
+- Status Report: archived — in git history
 
 ---
 
@@ -187,8 +187,6 @@
 - [x] Active use in development
 
 **Related**:
-- [.claude/TDD_WORKFLOW.md](../../.claude/TDD_WORKFLOW.md) - Workflow guide
-- [.claude/RAG_QUALITY_FRAMEWORK.md](../../.claude/RAG_QUALITY_FRAMEWORK.md) - Quality framework
 - [docs/TESTING_LESSONS_LEARNED.md](https://github.com/rookslog/zlibrary-mcp/blob/c8798addc98d83e50bb743b98b48d2490476dcb0/docs/TESTING_LESSONS_LEARNED.md) - Testing insights
 - Test Infrastructure: preserved text tree; current parser fixtures are listed in the [migration guide](../text-processing-migration.md#retired-processing-fixtures)
 
@@ -268,8 +266,8 @@ IF garbled detected AND no visual markers (X-marks)
 - [ADR-006](../adr/ADR-006-Quality-Pipeline-Architecture.md) - Quality pipeline (Stage 2)
 - [ADR-008](../adr/ADR-008-Stage-2-Independence-Correction.md) - Stage 2 independence
 - Implementation: `lib/strikethrough_detection.py`, `scripts/validation/xmark_detector.py`
-- Research: `claudedocs/strikethrough-research/` (archived — in git history)
-- Validation Report: `claudedocs/SOUS_RATURE_DETECTION_VALIDATION_2025_10_20.md` (archived — in git history)
+- Research: archived — in git history
+- Validation Report: archived — in git history
 
 ---
 
@@ -355,12 +353,8 @@ PHASE_2_INTEGRATION_SPECIFICATION (quality pipeline)
 - [docs/adr/ADR-007](../adr/ADR-007-Phase-2-Integration-Complete.md) - Phase 2 completion
 
 **Development Guides**:
-- [.claude/TDD_WORKFLOW.md](../../.claude/TDD_WORKFLOW.md) - Test-driven development workflow
-- [.claude/RAG_QUALITY_FRAMEWORK.md](../../.claude/RAG_QUALITY_FRAMEWORK.md) - Quality verification
-- [.claude/PATTERNS.md](../../.claude/PATTERNS.md) - Code patterns
 
 **Project Context**:
-- [.claude/PROJECT_CONTEXT.md](../../.claude/PROJECT_CONTEXT.md) - Mission and architecture principles
 - [DOCUMENTATION_MAP.md](../../DOCUMENTATION_MAP.md) - Complete documentation index
 
 ---

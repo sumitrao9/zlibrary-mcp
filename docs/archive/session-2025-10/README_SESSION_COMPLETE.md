@@ -312,7 +312,7 @@ npm run build  # Build TypeScript
 
 ---
 
-### Documentation (`claudedocs/`)
+### Documentation (archived notes)
 
 1. PHASE_3_IMPLEMENTATION_SUMMARY.md
 2. COMPREHENSIVE_TESTING_AND_WORKFLOW_ANALYSIS.md

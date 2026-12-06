@@ -270,7 +270,7 @@ import { getPythonScriptPath } from './lib/paths.js';
 const scriptPath = getPythonScriptPath('python_bridge.py');
 ```
 
-For detailed patterns, see the project's internal documentation in `.claude/PATTERNS.md`.
+For detailed patterns, see `AGENTS.md`.
 
 ## Reporting Issues
 

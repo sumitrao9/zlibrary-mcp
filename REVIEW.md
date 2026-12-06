@@ -34,7 +34,7 @@ Depth follows the change, not its author or its size.
 
 ## Skip
 
-Lock files, generated output, and `claudedocs/` unless the change is about them.
+Lock files and generated output unless the change is about them.
 
 ## When a review keeps finding the same thing
 

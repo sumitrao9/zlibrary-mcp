@@ -217,7 +217,7 @@ mock_zlib.search = AsyncMock(return_value=MockPaginator())
 
 ### ⚠️ Documentation
 
-- [x] Comprehensive claudedocs/ (16 guides)
+- [x] Comprehensive internal documentation
 - [~] README needs Phase 3 updates
 - [ ] DEPLOYMENT.md needed
 - [ ] API_REFERENCE.md needed
