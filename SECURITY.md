@@ -1,80 +1,64 @@
 # Security Policy
 
-## Supported versions
+## Supported Versions
 
-Only the latest release line receives fixes. Check [releases](https://github.com/rookslog/zlibrary-mcp/releases)
-for the current version.
+Only the latest release on the `main`/`master` branch receives security updates.
 
-## Reporting a vulnerability
+| Version | Supported          |
+| ------- | ------------------ |
+| Latest  | ✅ Yes             |
+| Older   | ❌ No              |
 
-Report privately through
-[GitHub Security Advisories](https://github.com/rookslog/zlibrary-mcp/security/advisories/new)
-rather than opening a public issue. Include reproduction steps and the version
-you tested. Expect an initial response within a week.
+## Reporting a Vulnerability
 
-## Handling your credentials
+**Do NOT open a public issue for security vulnerabilities.**
 
-`ZLIBRARY_EMAIL` and `ZLIBRARY_PASSWORD` are read from the environment and used
-only to authenticate against Z-Library. Two things worth knowing:
+Email security issues to: **sumitrao9991@gmail.com**
 
-- **Credentials are passed to the Python bridge as a subprocess environment.**
-  Acquisition records contain edition metadata and request context, not account
-  credentials or session cookies.
-- **`LOG_LEVEL=debug` echoes search arguments to stderr**, and MCP clients
-  capture stderr into their own logs. Do not enable it when your queries are
-  sensitive, and scrub client logs before attaching them to a bug report. At the
-  default level, per-request arguments are not logged.
+Include:
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
+- Any suggested fix (optional)
 
-## Dependency vulnerability policy
+We will:
+1. Acknowledge receipt within 48 hours
+2. Assess the vulnerability within 7 days
+3. Keep you informed of progress
+4. Credit you in the fix (unless you prefer anonymity)
 
-CI blocks on `pip-audit` and `npm audit`. Any advisory with a published fix must
-be resolved by raising the floor in `tool.uv.constraint-dependencies`
-(`pyproject.toml`) rather than added to the ignore list. An advisory may be
-ignored only when no fix exists, or when the fix is blocked by a pin that is
-documented inline with the reason — see the `audit` job in
-`.github/workflows/ci.yml`, where each ignore carries its justification.
+## Disclosure Policy
 
-Dependabot proposes weekly updates so this does not drift back into a
-permanently-red gate.
+- We follow coordinated disclosure
+- Fixes released before public disclosure
+- Credit given to reporters (with permission)
+- CVE requested for significant vulnerabilities
 
-## Scope note
+## Security Best Practices for Contributors
 
-This project scrapes and calls undocumented third-party endpoints (Z-Library
-EAPI, Anna's Archive, LibGen). Issues in those upstream services are not
-vulnerabilities in this project; the scheduled
-[upstream contract check](.github/workflows/upstream-check.yml) tracks their
-availability. Run `npm run doctor` to check them yourself.
+- Never commit secrets, API keys, or credentials
+- Use `.env` files (gitignored) for local configuration
+- Review dependencies for known vulnerabilities (`npm audit`, `pip-audit`, `uv pip audit`)
+- Follow principle of least privilege in code
+- Sanitize all user inputs
+- Use parameterized queries (no string interpolation in SQL)
+- Keep dependencies updated
 
-## CI test account and uploaded output
+## Scope
 
-CI may only use a dedicated test account with nothing else on it. Without an
-account, the live suite reports `no_account` and skips authentication.
+This policy covers all repositories under `github.com/sumitrao9`:
+- hound
+- zlibrary-mcp
+- clientflow
+- job-hunter-os
+- Arix
+- adblock-system
+- python-sdk
+- portfolio
+- And all other repositories
 
-`scripts/check-workflow-secrets.mjs`, run by CI, parses every workflow and requires
-successful output preparation before artifact uploads in jobs using secrets other
-than `GITHUB_TOKEN`. Uploads may contain only prepared `live.log`, `live.xml`,
-and optional `live-counts.json` from the workspace root. Counts require the exact
-`python3 scripts/live_test_counts.py` command immediately after successful
-filtering, with no step-level `env`, `shell` or `working-directory`. Job and
-workflow `env` and `defaults.run.shell` are not checked yet (issue 411). Both
-preparation and upload require filter success. Counts uploads also require
-`steps.live_counts.outcome == 'success'` and stay separate from diagnostic
-uploads; only artifact-upload steps may follow counts preparation through the
-last upload. Aggregate and bracket secret access receive the same checks.
-Reusable-workflow callers using secrets require a named job exception.
-Exceptions require a named entry and a nonempty stated reason in the checker.
-The check covers direct `actions/upload-artifact` steps in workflow files only. It does not inspect composite actions, other actions, shell commands, caches, job summaries or job outputs.
+## Contact
 
-Integration credentials use an opaque test helper and an explicit login boundary.
-Integration setup captures every EAPI login in a private file outside the workspace.
-The output filter consumes and removes that file, replaces configured and captured
-values and their encoded representations, and also checks recognized session fields.
-For captured values of at least 16 characters, it also replaces matching runs of
-at least eight characters, including shortened test-output representations.
-Missing required capture or incomplete login records prevent preparation. The
-filter rereads the upload files and checks decoded XML. An unsuccessful filter
-prevents upload. After successful filtering, the workflow prints a fixed test
-summary; raw pytest output stays in the prepared
-log file. Live test output is retained for one day; the separate source report
-remains at thirty days. Offline canaries exercise this path with synthetic values
-in the normal test suite.
+Security contact: **sumitrao9991@gmail.com**
+
+PGP Key: Available on request
