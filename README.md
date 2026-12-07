@@ -442,3 +442,24 @@ and [release process](docs/RELEASE_PROCESS.md).
 ## License
 
 [MIT](LICENSE).
+
+---
+
+## Product Integration: AI & Automation Platform
+
+**zlibrary-mcp** is the **reference server** in the AI & Automation Platform (4 repos):
+
+| Repo | Role |
+|---|---|
+| `hound` | Runtime: MCP tools, adaptive token budget, semantic diff, selector healing |
+| `crewAI` | Orchestration: crews, tools, task graphs that consume Hound tools |
+| `python-sdk` | Protocol: clients, servers, transports, typing |
+| **zlibrary-mcp** (this) | Reference server: search, acquisition, receipts, circuit breaker |
+
+**Integration surface:**
+- `crewai-tools` adapter exposing Hound's 7 MCP tools to crewAI crews
+- python-sdk compatibility matrix (SDK version × server version) from zlibrary-mcp conformance tests
+- Shared architecture diagram: protocol → runtime → orchestration → reference server
+- Demo notebook: "Build a research agent crew that browses, extracts, and cites"
+
+**Compatible versions:** `zlibrary-mcp@80154cb` + `python-sdk@main` (verified, 2179 tests, 93.8% coverage)

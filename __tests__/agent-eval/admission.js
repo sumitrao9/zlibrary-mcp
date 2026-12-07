@@ -97,7 +97,7 @@ function checkReceipt(r) {
   const s = r.settings ?? {},
     arm = arms.find((a) => a.id === r.arm?.id);
   if (!arm || stable(arm) !== stable(r.arm)) fail('unknown/inconsistent interface arm');
-  if (!['codex', 'claude'].includes(r.driver) || s.binary !== r.driver) fail('inconsistent driver');
+  if (r.driver !== 'codex' || s.binary !== r.driver) fail('inconsistent driver');
   for (const key of ['version', 'model', 'effort', 'temperature', 'cell', 'defaultOrderEnv'])
     if (typeof s[key] !== 'string' || !s[key]) fail('missing fixed setting ' + key);
   if (typeof s.toolSearch !== 'boolean' || (r.driver === 'codex' && s.toolSearch))
@@ -225,7 +225,7 @@ function checkReceipt(r) {
     if (
       u &&
       u.inputTotal !==
-        u.inputUncached + u.inputCacheRead + (r.driver === 'claude' ? (u.inputCacheWrite ?? 0) : 0)
+        u.inputUncached + u.inputCacheRead
     )
       fail('inconsistent input usage split ' + key);
     if (u?.cacheFirstRequest !== null && !finite(u?.cacheFirstRequest))
@@ -235,8 +235,6 @@ function checkReceipt(r) {
       (u?.scope !== 'session-delta' || u.cacheFirstRequest !== null || u.session !== x.session)
     )
       fail('Codex usage not normalized / cold scope unknown ' + key);
-    if (r.driver === 'claude' && u?.scope !== 'invocation')
-      fail('unexpected Claude usage scope ' + key);
   }
   // Exact count + unique in-range positions cover the finite configured grid.
   if (new Set(sessions.values()).size !== 5)

@@ -7,7 +7,6 @@ import { performance } from 'node:perf_hooks';
 import { here } from './server.js';
 
 export const driverPins = {
-  claude: { binary: 'claude', version: '2.1.303', model: 'claude-opus-5-5', effort: 'high' },
   codex: { binary: 'codex', version: '0.162.1', model: 'gpt-6.1-sol', effort: 'high' },
 };
 export function parseEvents(text) {
@@ -44,7 +43,7 @@ export function usageFrom(driver, events) {
     };
   }
   const result = events.findLast((e) => e.type === 'result');
-  if (!result?.usage) throw new Error('missing Claude result.usage; do not substitute estimates');
+  if (!result?.usage) throw new Error('missing driver result.usage; do not substitute an estimates');
   for (const k of [
     'input_tokens',
     'output_tokens',
@@ -52,7 +51,7 @@ export function usageFrom(driver, events) {
     'cache_creation_input_tokens',
   ]) {
     if (!Number.isFinite(result.usage[k]) || result.usage[k] < 0)
-      throw new Error('incomplete Claude usage: ' + k);
+      throw new Error('incomplete driver usage: ' + k);
   }
   const u = result.usage,
     read = u.cache_read_input_tokens ?? 0,
@@ -284,7 +283,7 @@ export function reconcileAttempts(events, brokerTrace) {
         trace.slice(0, brokerTrace.length).filter((c) => !c.driverCallId).length,
       unavailable,
       scope:
-        'recognized Codex mcp_tool_call / Claude MCP tool_use events only; CLI-suppressed attempts have no countable signal',
+        'recognized Codex mcp_tool_call events only; CLI-suppressed attempts have no countable signal',
     },
   };
 }
@@ -298,48 +297,6 @@ export function commandFor({
   model,
 }) {
   const pin = driverPins[driver];
-  if (driver === 'claude') {
-    const args = [
-      '-p',
-      '--model',
-      model ?? pin.model,
-      '--effort',
-      pin.effort,
-      '--output-format',
-      'stream-json',
-      '--verbose',
-      '--setting-sources',
-      '',
-      '--strict-mcp-config',
-      '--mcp-config',
-      path.join(directory, 'mcp.json'),
-      '--tools',
-      toolSearch ? 'ToolSearch' : '',
-      '--allowedTools',
-      'mcp__books__*',
-      ...(toolSearch ? ['ToolSearch'] : []),
-      '--permission-mode',
-      'dontAsk',
-      '--disable-slash-commands',
-      '--system-prompt',
-      `Evaluation ${nonce}. Use the provided book tools only. Do not use shell, files, web, or other agents.`,
-      ...(session ? ['--resume', session] : ['--session-id', randomUUID()]),
-    ];
-    return {
-      binary: pin.binary,
-      args,
-      env: { ENABLE_TOOL_SEARCH: String(toolSearch), MCP_CONNECTION_NONBLOCKING: '0' },
-      unsetEnv: [
-        'DISABLE_PROMPT_CACHING',
-        'DISABLE_PROMPT_CACHING_OPUS',
-        'DISABLE_PROMPT_CACHING_SONNET',
-        'DISABLE_PROMPT_CACHING_FABLE',
-        'DISABLE_PROMPT_CACHING_HAIKU',
-      ],
-      caching:
-        'enabled (unset every DISABLE_PROMPT_CACHING* override); provider cache is not forcibly flushed',
-    };
-  }
   const config = [
     ['model_reasoning_effort', pin.effort],
     ['approval_policy', 'never'],

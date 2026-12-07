@@ -30,7 +30,6 @@ const { values: opts } = parseArgs({
     arm: { type: 'string', default: 'A' },
     driver: { type: 'string', default: 'codex' },
     model: { type: 'string' },
-    'tool-search': { type: 'boolean' },
     runs: { type: 'string', default: '5' },
     'warm-runs': { type: 'string', default: '1' },
     'default-order-env': { type: 'string', default: 'BOOK_SOURCE_DEFAULT_ORDER' },
@@ -40,8 +39,6 @@ const { values: opts } = parseArgs({
 const arm = arms.find((a) => a.id === opts.arm);
 if (!arm) throw new Error('unknown arm');
 if (!driverPins[opts.driver]) throw new Error('unknown driver');
-if (opts['tool-search'] && opts.driver !== 'claude')
-  throw new Error('tool-search-on arm is Claude-only');
 const repetitions = Number(opts.runs),
   warmRuns = Number(opts['warm-runs']);
 if (
@@ -70,7 +67,7 @@ const plan = {
   settings: {
     ...driverPins[opts.driver],
     model: opts.model ?? driverPins[opts.driver].model,
-    toolSearch: !!opts['tool-search'],
+    toolSearch: false,
     temperature: 'driver default',
     repetitions,
     warmRuns,
@@ -91,7 +88,7 @@ if (!selfTest && !opts.paid) {
     driver: opts.driver,
     directory: '/RUN/cell',
     socketPath: '/RUN/broker.sock',
-    toolSearch: opts['tool-search'],
+    toolSearch: false,
     nonce: 'UNIQUE-CELL-NONCE',
     model: opts.model,
   });
@@ -208,7 +205,7 @@ if (!selfTest && !opts.paid) {
             books: {
               command: process.execPath,
               args: [path.join(here, 'proxy.mjs'), s.socketPath],
-              alwaysLoad: !opts['tool-search'],
+              alwaysLoad: true,
             },
           },
         }),
@@ -242,7 +239,7 @@ if (!selfTest && !opts.paid) {
                 driver: opts.driver,
                 directory,
                 socketPath: s.socketPath,
-                toolSearch: opts['tool-search'],
+                toolSearch: false,
                 session,
                 nonce,
                 model: opts.model,

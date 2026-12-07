@@ -261,8 +261,6 @@ export function summarize(receipts) {
   const enabled = arms.filter((a) => a.build === 'B' && a.history);
   const completeEnabled = [
     ['codex', false],
-    ['claude', false],
-    ['claude', true],
   ].every(([driver, search]) => {
     const cohort = enabled.map(
       (a) => groups[`${driver}/${search ? 'search-on' : 'search-off'}/${a.id}`],

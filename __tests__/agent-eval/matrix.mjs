@@ -15,8 +15,8 @@ const { values: o } = parseArgs({
 const commands = [];
 const baseline = await resolveBaselinePin(o['a-root'], o['a-pin']);
 for (const arm of arms)
-  for (const driver of ['codex', 'claude'])
-    for (const search of driver === 'claude' ? [false, true] : [false]) {
+  for (const driver of ['codex'])
+    for (const search of [false]) {
       const available = arm.build === 'A' || !!o['b-root'];
       const args = [
         path.join(here, 'run.mjs'),

@@ -96,28 +96,7 @@ test('T3 re-search and wrong edition are marked, T2 cannot skip detail calls', a
     ).wrong.some((x) => x.reason === 'missing edition detail'),
   ).toBe(true);
 });
-test('usage comes from driver final usage only, without double counting assistant blocks', () => {
-  const u = usageFrom('claude', [
-    { type: 'assistant', message: { usage: { cache_read_input_tokens: 0 } } },
-    {
-      type: 'result',
-      usage: {
-        input_tokens: 10,
-        cache_read_input_tokens: 80,
-        cache_creation_input_tokens: 20,
-        output_tokens: 7,
-      },
-    },
-  ]);
-  expect(u).toMatchObject({
-    inputTotal: 110,
-    inputUncached: 10,
-    inputCacheRead: 80,
-    inputCacheWrite: 20,
-    output: 7,
-    cacheFirstRequest: 0,
-    outputCached: null,
-  });
+test('usage comes from the driver final usage only, without double counting assistant blocks', () => {
   expect(
     usageFrom('codex', [
       {
@@ -135,16 +114,6 @@ test('usage comes from driver final usage only, without double counting assistan
   expect(() => usageFrom('codex', [])).toThrow('missing');
 });
 test('commands pin models, search, caching and explicit resume IDs without launching drivers', () => {
-  const c = commandFor({
-    driver: 'claude',
-    directory: '/tmp/cell',
-    socketPath: '/tmp/broker',
-    nonce: 'nonce',
-    session: 'id',
-  });
-  expect(c.env.ENABLE_TOOL_SEARCH).toBe('false');
-  expect(c.args).toContain('claude-opus-5-5');
-  expect(c.args).toContain('--resume');
   const x = commandFor({
     driver: 'codex',
     directory: '/tmp/cell',
